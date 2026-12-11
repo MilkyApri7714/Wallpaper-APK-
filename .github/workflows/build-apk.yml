@@ -10,7 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
+      - name: Giải nén source v30
+        run: |
+          rm -rf app framework Core build.gradle.kts settings.gradle.kts gradle.properties
+          unzip -o chibiwallpaper_fixed_v30.zip
+          
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
